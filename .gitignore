@@ -16,3 +16,5 @@ package-lock.json
 .mvn/slot-settings.xml
 .claude/
 
+# IntelliJ IDE
+*.iml
