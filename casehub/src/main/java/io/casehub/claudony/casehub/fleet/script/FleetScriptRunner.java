@@ -1,21 +1,26 @@
 package io.casehub.claudony.casehub.fleet.script;
 
+import io.casehub.platform.api.handler.NamedHandlerRegistry;
 import org.jboss.logging.Logger;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class FleetScriptRunner {
 
     private static final Logger LOG = Logger.getLogger(FleetScriptRunner.class);
 
-    private final Map<String, FleetNodeHandler> handlers;
+    private final NamedHandlerRegistry<FleetNodeContext, NodeResult> registry =
+            new NamedHandlerRegistry<>();
     private final FleetScriptParser parser;
 
     public FleetScriptRunner(List<FleetNodeHandler> handlers) {
-        this.handlers = handlers.stream()
-                .collect(Collectors.toMap(FleetNodeHandler::type, h -> h,
-                        (a, b) -> { throw new IllegalArgumentException("Duplicate handler for type: " + a.type()); }));
+        Set<String> seen = new HashSet<>();
+        for (FleetNodeHandler handler : handlers) {
+            if (!seen.add(handler.type())) {
+                throw new IllegalArgumentException("Duplicate handler for type: " + handler.type());
+            }
+            registry.register(handler.type(), handler);
+        }
         this.parser = new FleetScriptParser();
     }
 
@@ -87,8 +92,7 @@ public class FleetScriptRunner {
                 continue;
             }
 
-            var handler = handlers.get(node.type());
-            if (handler == null) {
+            if (!registry.contains(node.type())) {
                 LOG.warnf("No handler for node type '%s' — skipping node '%s'", node.type(), name);
                 results.add(NodeResult.skipped(name, node.type(),
                         "no handler for type '" + node.type() + "'"));
@@ -96,7 +100,7 @@ public class FleetScriptRunner {
             }
 
             try {
-                var result = handler.handle(name, node.spec());
+                var result = registry.dispatch(node.type(), new FleetNodeContext(name, node.spec()));
                 results.add(result);
                 if (!result.success()) failed.add(name);
             } catch (Exception e) {
