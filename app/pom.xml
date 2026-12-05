@@ -347,6 +347,7 @@
             <phase>process-classes</phase>
             <goals><goal>enforce</goal></goals>
             <configuration>
+              <skip>${quarkus.build.skip}</skip>
               <rules>
                 <requireFilesExist>
                   <files>
