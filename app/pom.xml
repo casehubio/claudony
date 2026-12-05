@@ -344,7 +344,7 @@
         <executions>
           <execution>
             <id>enforce-frontend-built</id>
-            <phase>process-classes</phase>
+            <phase>verify</phase>
             <goals><goal>enforce</goal></goals>
             <configuration>
               <skip>${quarkus.build.skip}</skip>
