@@ -453,7 +453,7 @@ JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn test -Pe2e
 - Conversation maturity: general-purpose channels, reactions, member/presence panels, responsive layouts (#177, #178, #190, #191, #192, #179)
 - Multi-tenancy foundation: `TenantContext` SPI, tenant-filtered `SessionRegistry`, scoped/unscoped query paths
 - Dual MCP endpoints: `/mcp` (8 session tools), `/qhorus` (40+ agent mesh tools)
-- Frontend: Quinoa + esbuild + Lit 3; blocks-ui and pages-ui components via Maven SNAPSHOT
+- Frontend: Quinoa + esbuild + Lit 3; casehub-mosaic and pages-ui components via Maven SNAPSHOT
 - ADR-0005: CaseHub integration is optional -- Claudony works as a standalone session manager
 
 ---
