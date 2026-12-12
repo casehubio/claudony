@@ -1,4 +1,5 @@
 name: casehub-claudony
+description: "LLM fleet management — terminal agent sessions, Quarkus Native multi-model coordination, agent mesh with qhorus channels"
 stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
 github: casehubio/claudony
 work_tracking: true
@@ -51,13 +52,27 @@ documentation_index:
 - topic: Deployment & configuration
   document: docs/guides/consumer-guide.md
   section: §Deployment
+- topic: Agent pool management & eviction
+  document: docs/guides/consumer-guide.md
+  section: §Agent Pool Management
+- topic: Session expiry
+  document: docs/guides/consumer-guide.md
+  section: §Session Expiry
+- topic: Browser dashboard
+  document: docs/guides/consumer-guide.md
+  section: §Browser Dashboard
+- topic: Authentication
+  document: docs/guides/consumer-guide.md
+  section: §Authentication
+- topic: Production case orchestration (L9)
+  document: docs/guides/contributor-guide.md
+  section: §Production Case Orchestration
 build:
   commands:
   - 'mvn install -DskipTests -q              # install all modules'
   - 'mvn verify                               # full test suite'
   - 'npm run dev --prefix claudony-app/src/main/webui  # frontend dev'
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
   - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
 repo_sections:
@@ -68,8 +83,7 @@ repo_sections:
 
     — it does not own orchestration or communication primitives.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**`@WorkerBackend` CDI qualifier required.** Worker backend beans without this qualifier are invisible to the fleet — no
   error, workers silently never execute.'

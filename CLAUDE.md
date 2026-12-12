@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** LLM fleet management, multi-model coordination
+**This repo:** LLM fleet management — terminal agent sessions, Quarkus Native multi-model coordination, agent mesh with qhorus channels
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -91,6 +91,11 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | MCP tools & REST API | `docs/guides/consumer-guide.md` | §Key Consumer APIs |
 | CaseHub integration | `docs/guides/consumer-guide.md` | §CaseHub Integration |
 | Deployment & configuration | `docs/guides/consumer-guide.md` | §Deployment |
+| Agent pool management & eviction | `docs/guides/consumer-guide.md` | §Agent Pool Management |
+| Session expiry | `docs/guides/consumer-guide.md` | §Session Expiry |
+| Browser dashboard | `docs/guides/consumer-guide.md` | §Browser Dashboard |
+| Authentication | `docs/guides/consumer-guide.md` | §Authentication |
+| Production case orchestration (L9) | `docs/guides/contributor-guide.md` | §Production Case Orchestration |
 
 ---
 
@@ -101,8 +106,6 @@ mvn install -DskipTests -q              # install all modules
 mvn verify                               # full test suite
 npm run dev --prefix claudony-app/src/main/webui  # frontend dev
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
@@ -118,7 +121,6 @@ Claudony bridges casehub-engine (orchestration) and casehub-qhorus (communicatio
 into a single LLM fleet management application. It implements engine and qhorus SPIs
 — it does not own orchestration or communication primitives.
 
----
 
 ---
 
