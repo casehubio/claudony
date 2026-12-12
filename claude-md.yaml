@@ -1,0 +1,81 @@
+name: casehub-claudony
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/claudony
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design journal
+  destination: workspace
+  notes: JOURNAL.md stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Architecture & layer taxonomy
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: Module structure
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: CaseHub SPI implementations
+  document: docs/guides/contributor-guide.md
+  section: §CaseHub SPI Implementations
+- topic: Agent mesh framework
+  document: docs/guides/contributor-guide.md
+  section: §Agent Mesh Framework
+- topic: CDI patterns
+  document: docs/guides/contributor-guide.md
+  section: §CDI Patterns
+- topic: Testing
+  document: docs/guides/contributor-guide.md
+  section: §Testing
+- topic: MCP tools & REST API
+  document: docs/guides/consumer-guide.md
+  section: §Key Consumer APIs
+- topic: CaseHub integration
+  document: docs/guides/consumer-guide.md
+  section: §CaseHub Integration
+- topic: Deployment & configuration
+  document: docs/guides/consumer-guide.md
+  section: §Deployment
+build:
+  commands:
+  - 'mvn install -DskipTests -q              # install all modules'
+  - 'mvn verify                               # full test suite'
+  - 'npm run dev --prefix claudony-app/src/main/webui  # frontend dev'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: Integration Layer Role
+  content: 'Claudony bridges casehub-engine (orchestration) and casehub-qhorus (communication)
+
+    into a single LLM fleet management application. It implements engine and qhorus SPIs
+
+    — it does not own orchestration or communication primitives.
+
+
+    ---'
+critical_gotchas:
+- '**`@WorkerBackend` CDI qualifier required.** Worker backend beans without this qualifier are invisible to the fleet — no
+  error, workers silently never execute.'
+- '**Terminal streaming uses raw I/O, not PTY.** `ProcessBuilder` stdout/stderr piped via `StreamGobbler`. No ANSI escape
+  handling — terminal escape sequences appear as raw bytes.'
+- '**ProviderConfigSource uses `@PostConstruct` ordering.** If your config source depends on another CDI bean that also uses
+  `@PostConstruct`, initialization order is undefined. Use `@Observes StartupEvent` instead.'
+repo_key: claudony
+project_type: java
