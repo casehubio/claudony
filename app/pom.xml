@@ -351,9 +351,9 @@
               <rules>
                 <requireFilesExist>
                   <files>
-                    <file>${project.basedir}/src/main/webui/dist/terminal.js</file>
+                    <file>${project.build.directory}/quinoa/build/terminal.js</file>
                   </files>
-                  <message>Frontend not built: src/main/webui/dist/terminal.js missing. Run 'npm install &amp;&amp; npm run build' in app/src/main/webui/ first.</message>
+                  <message>Frontend not built: target/quinoa/build/terminal.js missing. Quinoa should build it at the package phase.</message>
                 </requireFilesExist>
               </rules>
             </configuration>
