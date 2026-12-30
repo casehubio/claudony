@@ -4,7 +4,6 @@ build:
   java-version: '22'
   artifact-group: io/casehub
   cache-source: casehubio/casehub-all
-propagation: eager
-cascade:
-- casehubio/casehub-ops
-- casehubio/iot
+propagation: dag
+cascade-source: casehubio/casehub-all
+cascade-pipeline: docs/adhoc-topology.yaml
